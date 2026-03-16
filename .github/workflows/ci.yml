@@ -1,0 +1,61 @@
+name: CI — EduPortal
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Check for syntax errors
+        run: node --check server.js
+
+      - name: Verify all route files
+        run: |
+          node --check routes/auth.js
+          node --check routes/courses.js
+          node --check routes/enrollments.js
+          node --check routes/students.js
+          node --check models/Student.js
+          node --check models/Course.js
+          node --check models/Enrollment.js
+          node --check middleware/auth.js
+          echo "✅ All files passed syntax check"
+
+  frontend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Validate HTML exists
+        run: |
+          test -f frontend/index.html && echo "✅ index.html found"
+          test -f frontend/css/style.css && echo "✅ style.css found"
+          test -f frontend/js/utils.js && echo "✅ utils.js found"
+          test -f frontend/js/app.js && echo "✅ app.js found"
+          test -f frontend/js/auth.js && echo "✅ auth.js found"
+
+      - name: Count lines of code
+        run: |
+          echo "📊 Lines of code:"
+          wc -l frontend/index.html frontend/css/style.css frontend/js/*.js backend/server.js backend/models/*.js backend/routes/*.js

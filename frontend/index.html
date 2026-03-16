@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPortal — Student Course Registration</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🎓</text></svg>" />
+</head>
+<body>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===== AUTH SECTION ===== -->
+<div id="auth-section">
+  <div class="auth-page">
+
+    <!-- Left Panel -->
+    <div class="auth-panel-left">
+      <div class="auth-logo">
+        <div class="auth-logo-icon">🎓</div>
+        <div class="auth-logo-text">
+          EduPortal
+          <span>Student Management System</span>
+        </div>
+      </div>
+
+      <h1 class="auth-headline">
+        Your academic <em>journey</em> starts here.
+      </h1>
+      <p class="auth-subtitle">
+        Manage your courses, track your progress, and take control of your academic career — all in one place.
+      </p>
+
+      <ul class="auth-features">
+        <li>
+          <span class="icon">📚</span>
+          Browse and enroll in 100+ courses across departments
+        </li>
+        <li>
+          <span class="icon">📊</span>
+          Track credit hours and enrollment status in real-time
+        </li>
+        <li>
+          <span class="icon">🔔</span>
+          Instant notifications for course updates
+        </li>
+        <li>
+          <span class="icon">🔒</span>
+          Secure authentication with JWT tokens
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-panel-right">
+
+      <!-- LOGIN PANEL -->
+      <div class="auth-form-container" id="login-panel">
+        <h2 class="auth-form-title">Sign in</h2>
+        <p class="auth-form-subtitle">Welcome back! Enter your credentials to continue.</p>
+
+        <div id="login-alert" class="alert alert-error hidden"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" name="email" placeholder="you@college.edu" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Password <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input type="password" name="password" placeholder="Your password" autocomplete="current-password" />
+              <button type="button" class="input-toggle">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">
+            <span class="btn-text">Sign In →</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or try demo accounts</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+          <button class="btn btn-outline btn-sm" onclick="fillDemo('john.doe@student.edu','student123')">
+            👨‍🎓 Student Demo
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="fillDemo('admin@college.edu','admin123')">
+            👨‍💼 Admin Demo
+          </button>
+        </div>
+
+        <div class="auth-footer">
+          Don't have an account?
+          <a href="#" id="show-register">Create one now</a>
+        </div>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div class="auth-form-container hidden" id="register-panel">
+        <h2 class="auth-form-title">Create account</h2>
+        <p class="auth-form-subtitle">Join EduPortal and start managing your courses today.</p>
+
+        <div id="register-alert" class="alert alert-error hidden"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span class="required">*</span></label>
+              <input type="text" name="firstName" placeholder="John" autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="required">*</span></label>
+              <input type="text" name="lastName" placeholder="Doe" autocomplete="family-name" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input type="email" name="email" placeholder="you@college.edu" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+1 234 567 8900" autocomplete="tel" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Department <span class="required">*</span></label>
+              <select name="department">
+                <option value="">Select department</option>
+                <option>Computer Science</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>Biology</option>
+                <option>Engineering</option>
+                <option>Business</option>
+                <option>Arts & Humanities</option>
+                <option>Social Sciences</option>
+                <option>Economics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Year <span class="required">*</span></label>
+              <select name="year">
+                <option value="">Select year</option>
+                <option value="1">Year 1</option>
+                <option value="2">Year 2</option>
+                <option value="3">Year 3</option>
+                <option value="4">Year 4</option>
+                <option value="5">Year 5</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="password" name="password" placeholder="Min 6 characters" />
+                <button type="button" class="input-toggle">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Confirm Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="password" name="confirmPassword" placeholder="Repeat password" />
+                <button type="button" class="input-toggle">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-full btn-lg" style="margin-top:8px">
+            <span class="btn-text">Create Account →</span>
+          </button>
+        </form>
+
+        <div class="auth-footer" style="margin-top:16px">
+          Already have an account?
+          <a href="#" id="show-login">Sign in</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP LAYOUT ===== -->
+<div id="app-layout" class="app-layout hidden">
+
+  <!-- Top Navigation -->
+  <nav class="topnav">
+    <a href="#" class="nav-logo" onclick="navigate('dashboard')">
+      <div class="nav-logo-icon">🎓</div>
+      <div class="nav-logo-name">
+        EduPortal
+        <span>Student Portal</span>
+      </div>
+    </a>
+
+    <div class="nav-spacer"></div>
+
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search courses..." id="nav-quick-search" />
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" title="Notifications">
+        🔔
+        <span class="notification-badge"></span>
+      </button>
+
+      <button class="nav-avatar" id="nav-avatar-btn">
+        <div class="avatar-circle" id="nav-user-avatar">JD</div>
+        <span class="avatar-name" id="nav-user-name">Student</span>
+        <span style="color:var(--gray-400);font-size:12px">▾</span>
+      </button>
+
+      <!-- Dropdown -->
+      <div id="nav-dropdown" class="nav-dropdown hidden">
+        <div class="dropdown-header">
+          <div class="name" id="dropdown-name">John Doe</div>
+          <div class="email" id="dropdown-email">john@college.edu</div>
+        </div>
+        <button class="dropdown-item" onclick="navigate('dashboard');document.getElementById('nav-dropdown').classList.add('hidden')">
+          🏠 Dashboard
+        </button>
+        <button class="dropdown-item" onclick="navigate('profile');document.getElementById('nav-dropdown').classList.add('hidden')">
+          👤 My Profile
+        </button>
+        <button class="dropdown-item" onclick="navigate('my-courses');document.getElementById('nav-dropdown').classList.add('hidden')">
+          📚 My Courses
+        </button>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item danger" id="logout-btn">
+          🚪 Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <button class="nav-link active" data-page="dashboard">
+        <span>🏠</span> Dashboard
+      </button>
+      <button class="nav-link" data-page="courses">
+        <span>📖</span> Browse Courses
+      </button>
+      <button class="nav-link" data-page="my-courses">
+        <span>📚</span> My Courses
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Account</div>
+      <button class="nav-link" data-page="profile">
+        <span>👤</span> My Profile
+      </button>
+    </div>
+    <div class="sidebar-section" style="margin-top:auto;padding-top:16px;border-top:1px solid var(--gray-100);margin-top:20px">
+      <button class="nav-link" onclick="auth.logout()">
+        <span>🚪</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div id="page-dashboard" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1 id="dashboard-welcome">Welcome back! 👋</h1>
+          <p>Here's an overview of your academic progress</p>
+        </div>
+        <button class="btn btn-primary" onclick="navigate('courses')">
+          + Browse Courses
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card navy">
+          <div class="stat-icon navy">📚</div>
+          <div class="stat-value" id="stat-enrolled">—</div>
+          <div class="stat-label">Enrolled Courses</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon gold">⭐</div>
+          <div class="stat-value" id="stat-credits">—</div>
+          <div class="stat-label">Credit Hours</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange">🏛️</div>
+          <div class="stat-value" id="stat-available">—</div>
+          <div class="stat-label">Available Courses</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-value">Fall 2025</div>
+          <div class="stat-label">Current Semester</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📖 Featured Courses</div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('courses')">View All →</button>
+          </div>
+          <div id="recent-courses-list">
+            <div class="skeleton" style="height:60px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:60px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:60px"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎯 My Enrollments</div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('my-courses')">View All →</button>
+          </div>
+          <div id="my-enrollments-list">
+            <div class="skeleton" style="height:60px;margin-bottom:8px"></div>
+            <div class="skeleton" style="height:60px;margin-bottom:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COURSES PAGE ===== -->
+    <div id="page-courses" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>Browse Courses</h1>
+          <p id="courses-count">Loading courses...</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="course-search" placeholder="Search by title, code, instructor..." />
+        </div>
+        <select id="filter-department">
+          <option value="">All Departments</option>
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Biology</option>
+          <option>Engineering</option>
+          <option>Business</option>
+          <option>Arts & Humanities</option>
+          <option>Economics</option>
+        </select>
+        <select id="filter-semester">
+          <option value="">All Semesters</option>
+          <option>Fall 2025</option>
+          <option>Spring 2025</option>
+          <option>Summer 2025</option>
+        </select>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option>Core</option>
+          <option>Elective</option>
+          <option>Lab</option>
+          <option>Seminar</option>
+          <option>Project</option>
+        </select>
+        <select id="filter-level">
+          <option value="">All Levels</option>
+          <option value="100">100 - Introductory</option>
+          <option value="200">200 - Intermediate</option>
+          <option value="300">300 - Upper Division</option>
+          <option value="400">400 - Advanced</option>
+          <option value="500">500 - Graduate</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="clear-filters">✕ Clear</button>
+      </div>
+
+      <div id="courses-grid" class="courses-grid">
+        <!-- Dynamic course cards -->
+      </div>
+
+      <div id="courses-pagination" class="pagination"></div>
+    </div>
+
+    <!-- ===== MY COURSES PAGE ===== -->
+    <div id="page-my-courses" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>My Courses</h1>
+          <p>Your enrolled courses this semester</p>
+        </div>
+        <button class="btn btn-primary" onclick="navigate('courses')">
+          + Enroll in More
+        </button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);max-width:500px;margin-bottom:24px">
+        <div class="stat-card navy">
+          <div class="stat-icon navy">📚</div>
+          <div class="stat-value" id="my-total-courses">—</div>
+          <div class="stat-label">Enrolled Courses</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-icon gold">⭐</div>
+          <div class="stat-value" id="my-total-credits">—</div>
+          <div class="stat-label">Total Credits</div>
+        </div>
+      </div>
+
+      <div id="my-courses-container">
+        <!-- Dynamic table -->
+      </div>
+    </div>
+
+    <!-- ===== PROFILE PAGE ===== -->
+    <div id="page-profile" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1>My Profile</h1>
+          <p>Manage your personal information and settings</p>
+        </div>
+      </div>
+
+      <div class="profile-header-card">
+        <div class="profile-avatar-large" id="profile-avatar">JD</div>
+        <div class="profile-header-info">
+          <h2 id="profile-name">Loading...</h2>
+          <div class="profile-student-id" id="profile-student-id">STU00000</div>
+          <div class="profile-pills">
+            <span class="profile-pill" id="profile-dept-pill">Department</span>
+            <span class="profile-pill" id="profile-year-pill">Year</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <!-- Update Profile -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👤 Personal Information</div>
+          </div>
+          <form id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="firstName" placeholder="First name" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="lastName" placeholder="Last name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" disabled style="background:var(--gray-50);color:var(--gray-400)" />
+              <div style="font-size:.78rem;color:var(--gray-400);margin-top:4px">Email cannot be changed</div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+1 234 567 8900" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Department</label>
+                <select name="department">
+                  <option>Computer Science</option>
+                  <option>Mathematics</option>
+                  <option>Physics</option>
+                  <option>Chemistry</option>
+                  <option>Biology</option>
+                  <option>Engineering</option>
+                  <option>Business</option>
+                  <option>Arts & Humanities</option>
+                  <option>Social Sciences</option>
+                  <option>Economics</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Year of Study</label>
+                <select name="year">
+                  <option value="1">Year 1</option>
+                  <option value="2">Year 2</option>
+                  <option value="3">Year 3</option>
+                  <option value="4">Year 4</option>
+                  <option value="5">Year 5</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">Save Changes</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔒 Change Password</div>
+          </div>
+          <form id="password-form" novalidate>
+            <div class="form-group">
+              <label>Current Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="password" name="currentPassword" placeholder="Enter current password" />
+                <button type="button" class="input-toggle">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>New Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="password" name="newPassword" placeholder="Min 6 characters" />
+                <button type="button" class="input-toggle">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <input type="password" name="confirmNewPassword" placeholder="Repeat new password" />
+                <button type="button" class="input-toggle">👁️</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent">
+              <span class="btn-text">Update Password</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Course Detail Modal -->
+<div id="course-modal-overlay" class="modal-overlay hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-family:var(--font-display);color:var(--primary)">Course Details</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="course-modal-body">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard styling -->
+<style>
+  .recent-course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--gray-100);
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .recent-course-item:hover { background: var(--gray-50); border-color: var(--gray-200); }
+  .rc-info { display: flex; flex-direction: column; flex: 1; }
+  .rc-code { font-family: var(--font-mono); font-size: .72rem; color: var(--gray-400); }
+  .rc-title { font-size: .88rem; font-weight: 500; color: var(--gray-800); }
+  .rc-meta { display: flex; gap: 10px; align-items: center; font-size: .78rem; color: var(--gray-500); }
+
+  .enrollment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-100);
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .er-course { display: flex; flex-direction: column; flex: 1; }
+  .er-course strong { font-size: .85rem; color: var(--gray-700); font-family: var(--font-mono); }
+  .er-course span { font-size: .88rem; color: var(--gray-600); }
+  .er-meta { display: flex; gap: 10px; align-items: center; }
+  .er-date { font-size: .78rem; color: var(--gray-400); }
+</style>
+
+<script>
+  // Demo login helper
+  function fillDemo(email, password) {
+    document.querySelector('#login-form [name="email"]').value = email;
+    document.querySelector('#login-form [name="password"]').value = password;
+  }
+
+  // Nav search shortcut
+  document.getElementById('nav-quick-search')?.addEventListener('input', function() {
+    if (currentPage !== 'courses') navigate('courses');
+    const searchInput = document.getElementById('course-search');
+    if (searchInput) {
+      searchInput.value = this.value;
+      searchInput.dispatchEvent(new Event('input'));
+    }
+  });
+</script>
+
+<script src="js/utils.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

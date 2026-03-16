@@ -1,0 +1,84 @@
+{
+  "folders": [
+    { "name": "🎓 EduPortal Root", "path": "." },
+    { "name": "⚙️ Backend (Node/Express)", "path": "backend" },
+    { "name": "🌐 Frontend (HTML/CSS/JS)", "path": "frontend" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "editor.bracketPairColorization.enabled": true,
+    "files.autoSave": "onFocusChange",
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "emmet.includeLanguages": { "javascript": "javascriptreact" },
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "editor.quickSuggestions": { "strings": true },
+    "css.validate": true,
+    "html.format.indentHandlebars": true,
+    "liveServer.settings.port": 5500,
+    "liveServer.settings.root": "/frontend",
+    "thunder-client.saveToWorkspace": true
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.LiveServer",
+      "rangav.vscode-thunder-client",
+      "mongodb.mongodb-vscode",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "PKief.material-icon-theme",
+      "ms-vscode.live-share",
+      "christian-kohler.path-intellisense",
+      "formulahendry.auto-close-tag",
+      "formulahendry.auto-rename-tag",
+      "aaron-bond.better-comments",
+      "usernamehw.errorlens",
+      "GitHub.vscode-pull-request-github"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "▶ Start Backend Server",
+        "program": "${workspaceFolder}/backend/server.js",
+        "envFile": "${workspaceFolder}/backend/.env",
+        "console": "integratedTerminal",
+        "restart": true,
+        "runtimeArgs": ["--inspect"]
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🌱 Seed Database",
+        "type": "shell",
+        "command": "node seed.js",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "group": "build",
+        "presentation": { "reveal": "always", "panel": "new" }
+      },
+      {
+        "label": "🚀 Start Dev Server",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "group": { "kind": "build", "isDefault": true },
+        "isBackground": true,
+        "presentation": { "reveal": "always" }
+      },
+      {
+        "label": "📦 Install Dependencies",
+        "type": "shell",
+        "command": "npm install",
+        "options": { "cwd": "${workspaceFolder}/backend" },
+        "group": "build"
+      }
+    ]
+  }
+}
